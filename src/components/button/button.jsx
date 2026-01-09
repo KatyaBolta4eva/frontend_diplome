@@ -16,15 +16,13 @@ export const Button = styled(ButtonContainer)`
 	width: ${({ width = '100%' }) => width};
 	height: 35px;
 	padding: 0 24px;
-	border: 1px solid #A9A9A9;
-	background-color: ${({ backgroundсolor = '#eee' }) => backgroundсolor};
+	border: 1px solid #a9a9a9;
+	background-color: ${({ disabled, backgroundcolor = '#eee' }) =>
+		disabled ? 'pink' : backgroundcolor};
 	color: ${({ color = '#000000' }) => color};
 	border-radius: 20px;
-
-
 
 	&: hover {
 		cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 	}
 `;
-

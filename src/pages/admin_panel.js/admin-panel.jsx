@@ -15,11 +15,12 @@ const AdminPanelContainer = ({ className }) => {
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
+	const [shouldUpdateProductsList, setShouldUpdateProductsList] = useState(false);
 	const products = useSelector(selectAllProducts);
 
 	useEffect(() => {
 		dispatch(loadProductsAsync(requestServer));
-	}, [dispatch, requestServer]);
+	}, [dispatch, requestServer, shouldUpdateProductsList]);
 
 	const onCreate = () => {
 		navigate('/product');
@@ -58,6 +59,10 @@ const AdminPanelContainer = ({ className }) => {
 								<SpecialPanel
 									id={product.id}
 									price={product.price}
+									shouldUpdateProductsList={shouldUpdateProductsList}
+									setShouldUpdateProductsList={
+										setShouldUpdateProductsList
+									}
 									editButton={
 										<Icon
 											id="fa-pencil"
@@ -124,5 +129,4 @@ export const AdminPanel = styled(AdminPanelContainer)`
 		color: #27ae60;
 		margin: 4px 0;
 	}
-
 `;

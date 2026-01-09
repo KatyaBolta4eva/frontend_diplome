@@ -2,7 +2,16 @@ import { useLayoutEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Error, Header, Footer, Modal } from './components';
-import { Authorization, Product, Registration, Users, MainCarousel, AdminPanel , MainProducts} from './pages';
+import {
+	Authorization,
+	Product,
+	Registration,
+	// Users,
+	// MainCarousel,
+	AdminPanel,
+	// MainProducts,
+	Main,
+} from './pages';
 import { setUser } from './actions';
 import { ERROR } from './constants';
 import styled from 'styled-components';
@@ -46,14 +55,15 @@ export const Zooshop = () => {
 			<Header />
 			<Page>
 				<Routes>
-					<Route path="/" element={<MainProducts />} />
+					{/* <Route path="/" element={<MainProducts />} /> */}
+					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<Authorization />} />
 					<Route path="/register" element={<Registration />} />
 					{/* <Route
 						path="/users"
 						element={<AdminPanel/>}
 					/> */}
-					<Route path = "/admin-panel" element={<AdminPanel/>}/>
+					<Route path="/admin-panel" element={<AdminPanel />} />
 					<Route path="/product" element={<Product />} />
 					<Route path="/product/:id" element={<Product />} />
 					<Route path="/product/:id/edit" element={<Product />} />

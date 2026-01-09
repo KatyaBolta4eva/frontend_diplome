@@ -1,71 +1,150 @@
 import { useMemo, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useServerRequest } from '../../hooks';
-import {loadProductsAsync} from '../../actions'
-import { Search, ProductCard } from './components';
-import {selectAllProducts} from '../../selectors';
+import { Pagination, ProductCard, Search, CategoryFilter, Carousel } from './components';
 import { debounce, getLastPageFromLink } from './utils';
 import { PAGINATION_LIMIT } from '../../constants';
 import styled from 'styled-components';
 
-const MainProductsContainer = ({ className }) => {
-	const dispatch = useDispatch();
-	const requestServer = useServerRequest();
-	const products = useSelector(selectAllProducts);
+const MainContainer = ({ className }) => {
+	const [products, setProducts] = useState([]);
+	const [page, setPage] = useState(1);
+	const [lastPage, setLastPage] = useState(1);
 	const [searchPhrase, setSearchPhrase] = useState('');
+	const [shouldSearch, setShouldSearch] = useState(false);
+
+	const [selectedCategory, setSelectedCategory] = useState('all'); //todo
+	const [selectedDietType, setSelectedDietType] = useState('all'); //todo
+
+	const requestServer = useServerRequest();
 
 	useEffect(() => {
-	  dispatch(loadProductsAsync(requestServer));
-	}, [dispatch, requestServer]);
+		requestServer(
+			'fetchSelectedProducts',
+			searchPhrase,
+			page,
+			PAGINATION_LIMIT,
+			selectedCategory,
+			selectedDietType,
+		).then(({ res: { products, links } }) => {
+			setProducts(products);
+			setLastPage(getLastPageFromLink(links));
+		});
+	}, [requestServer, page, shouldSearch, selectedCategory, selectedDietType]);
 
-	const handleSearchChange = (e) => {
-	  setSearchPhrase(e.target.value);
+	const startDelayedSearch = useMemo(() => debounce(setShouldSearch, 2000), []);
+
+	const onSearch = ({ target }) => {
+		setSearchPhrase(target.value);
+		startDelayedSearch(!shouldSearch);
 	};
 
-	// Фильтрация по названию (на клиенте)
-	const filteredProducts = products.filter((product) =>
-	  product.name.toLowerCase().includes(searchPhrase.toLowerCase()),
-	);
+	const handleCategoryChange = (category) => {
+		//todo
+		setSelectedCategory(category);
+		setPage(1); // Сбрасываем на первую страницу при смене категории
+	};
+
+	const handleDietTypeChange = (dietType) => {
+		//todo
+		setSelectedDietType(dietType);
+		setPage(1); // Сбрасываем на первую страницу при смене типа диеты
+	};
+
+	const resetFilters = () => {
+		//todo
+		setSelectedCategory('all');
+		setSelectedDietType('all');
+		setSearchPhrase('');
+		setPage(1);
+	};
 
 	return (
-	  <div className={className}>
-		<Search searchPhrase={searchPhrase} onChange={handleSearchChange} />
-		<div className="products-grid">
-		  {filteredProducts.length > 0 ? (
-			filteredProducts.map((product) => (
-			  <ProductCard
-				key={product.id}
-				id={product.id}
-				name={product.name}
-				imageUrl={product.imageUrl}
-				price={product.price}
-				weightKg={product.weightKg}
-			  />
-			))
-		  ) : (
-			<p className="no-products">Товары не найдены</p>
-		  )}
+		<div className={className}>
+			<div className="hero-section">
+				<div className="search-overlay">
+					<Search searchPhrase={searchPhrase} onChange={onSearch} />
+				</div>
+				<Carousel />
+			</div>
+			<div>
+				<CategoryFilter
+					selectedCategory={selectedCategory}
+					selectedDietType={selectedDietType}
+					onCategoryChange={handleCategoryChange}
+					onDietTypeChange={handleDietTypeChange}
+					onReset={resetFilters}
+				/>
+
+				{products.length > 0 ? (
+					<div className="products-list">
+						{products.map(
+							({
+								id,
+								name,
+								imageUrl,
+								price,
+								weightKg,
+								category,
+								dietType,
+							}) => (
+								<ProductCard
+									key={id}
+									id={id}
+									name={name}
+									imageUrl={imageUrl}
+									price={price}
+									weightKg={weightKg}
+									category={category}
+									dietType={dietType}
+								/>
+							),
+						)}
+					</div>
+				) : (
+					<div className="no-products-found">Статьи не найдены</div>
+				)}
+			</div>
+			{lastPage > 1 && products.length > 0 && (
+				<Pagination page={page} lastPage={lastPage} setPage={setPage} />
+			)}
 		</div>
-	  </div>
 	);
-  };
+};
 
+export const Main = styled(MainContainer)`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
 
-  export const MainProducts = styled(MainProductsContainer)`
-  padding: 20px 0;
+	& .hero-section {
+		position: relative;
+		width: 100%;
+		height: 400px;
+		overflow: hidden;
+	}
 
-  & .products-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
+	& .search-overlay {
+		position: absolute;
+		top: 5%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 10;
+		width: 100%;
+		max-width: 600px;
+		padding: 0 20px;
+		text-align: center;
+	}
 
-  & .no-products {
-    text-align: center;
-    font-size: 18px;
-    color: #7f8c8d;
-    margin-top: 40px;
-    width: 100%;
-  }
+	& .products-list {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 20px 20px 80px;
+		justify-content: center;
+	}
+
+	& .no-products-found {
+		font-size: 18px;
+		margin-top: 40px;
+		text-align: center;
+	}
 `;

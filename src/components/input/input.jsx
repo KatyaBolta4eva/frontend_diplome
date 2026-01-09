@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
 import styled from 'styled-components';
 
@@ -13,12 +12,11 @@ export const Input = styled(InputContainer)`
 	padding: 10px;
 	font-size: 18px;
 	border: 1px solid #000;
+	border-radius: 20px;
+	background-color: ${({ transparent = false }) =>
+		transparent ? 'transparent' : '#fff'};
 
 	&:focus {
 		outline: none;
 	}
 `;
-
-Input.propTypes = {
-	width: PropTypes.string,
-};

@@ -16,3 +16,4 @@ export * from './delete-product';
 export * from './add-product';
 export * from './get-posts';
 export * from './get-products';
+export * from './get-selected-products';

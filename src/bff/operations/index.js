@@ -12,3 +12,4 @@ export * from './save-product';
 export * from './remove-product';
 export * from './fetch-posts';
 export * from './fetch-products';
+export * from './fetch-selected-products';

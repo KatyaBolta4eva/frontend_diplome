@@ -25,5 +25,5 @@ export const Header = styled(HeaderContainer)`
 	padding: 20px 40px;
 	background-color: #f8f2ed;
 	box-shadow: 0px 5px 20px rgba(255, 140, 0, 0.15);
-	z-index: 10;
+	z-index: 100;
 `;
