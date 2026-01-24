@@ -78,7 +78,7 @@ const RegistrationContainer = ({ className }) => {
 
 	return (
 		<div className={className}>
-			<H2>Регистрация</H2>
+			<H2 color="#5D4037">Регистрация</H2>
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<Input
 					type="text"

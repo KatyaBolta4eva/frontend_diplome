@@ -1,6 +1,9 @@
-import { useNavigate } from 'react-router-dom';
-import { H2, Icon } from '../../../../components';
-import { SpecialPanel } from '../special-panel/special-panel';
+import { useDispatch, useSelector } from 'react-redux';
+import { useServerRequest } from '../../../../hooks';
+import { selectUserId } from '../../../../selectors';
+import { addToCartAsync, showToast } from '../../../../actions';
+import { H2, Button } from '../../../../components';
+import { ROLE } from '../../../../constants';
 import styled from 'styled-components';
 
 const ProductContentContainer = ({
@@ -17,7 +20,27 @@ const ProductContentContainer = ({
 		description,
 	},
 }) => {
-	const navigate = useNavigate();
+	const userId = useSelector(selectUserId);
+	const requestServer = useServerRequest();
+	const dispatch = useDispatch();
+
+	const isBuyer = ROLE.BUYER;
+
+	const handleAddToCart = async () => {
+		try {
+			await dispatch(
+				addToCartAsync(requestServer, userId, {
+					id,
+					name,
+					imageUrl,
+					price,
+				}),
+			);
+			dispatch(showToast(`${name} добавлен в корзину!`, 'success'));
+		} catch (error) {
+			dispatch(showToast('Ошибка при добавлении в корзину', 'error'));
+		}
+	};
 
 	return (
 		<div className={className}>
@@ -26,21 +49,12 @@ const ProductContentContainer = ({
 			<div className="product-info">
 				<div className="header-container">
 					<H2> {name}</H2>
-					{/* <SpecialPanel
-						id={id}
-						price={price}
-						editButton={
-							<Icon
-								id="fa-pencil"
-								margin="0 10px 0px 0"
-								color = "#2c3e50"
-								size="30px"
-								onClick={() => navigate(`/product/${id}/edit`)}
-							/>
-						}
-					/> */}
 				</div>
 				<div className="product-text">{description}</div>
+
+				<Button width="300px" fontWeight="bold" onClick={handleAddToCart}>
+					Добавить в корзину
+				</Button>
 
 				<div className="product-badge"> Вес: {weightKg} кг</div>
 				<div className="product-price product-badge">{price} ₽</div>
@@ -89,6 +103,6 @@ export const ProductContent = styled(ProductContentContainer)`
 	}
 
 	& .product-price {
-		margin: 0 20px;
+		margin: 20px 20px;
 	}
 `;

@@ -12,7 +12,6 @@ export const useServerRequest = () => {
 				'register',
 				'authorize',
 				'fetchProduct',
-				'fetchPosts',
 				'fetchProducts',
 				'fetchSelectedProducts',
 			].includes(operation)

@@ -35,15 +35,21 @@ export const Pagination = styled(PaginationContainer)`
 	}
 
 	& .current-page {
-		width: 100%;
-		height: 32px;
-		margin: 0 5px;
-		font-size: 18px;
-		font-weight: 500;
-		line-height: 26px;
-		text-align: center;
-		border: 1px solid #000;
-	}
+        margin: 0 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        height: 35px;
+        padding: 0 24px;
+        border: 1px solid #000;
+        font-weight: 500;
+        background-color: #F8F8F2;
+        border-radius: 20px;
+		border: 1px solid #D8D8D2;
+        cursor: default;
+		white-space: nowrap;
+    }
 `;
 
 

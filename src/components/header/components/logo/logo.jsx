@@ -21,6 +21,8 @@ const LargeText = styled.div`
 	line-height: 48px;
 	margin-top: 15px;
 	color: #8B4513;
+	
+
 
 	&::before, &::after {
 		content: '•';

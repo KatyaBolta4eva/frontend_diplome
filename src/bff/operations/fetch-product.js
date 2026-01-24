@@ -1,5 +1,4 @@
 import { getProduct } from '../api';
-// import { getPostCommentsWithAuthor } from '../utils';
 
 export const fetchProduct = async (productId) => {
 	let product;
@@ -16,13 +15,10 @@ export const fetchProduct = async (productId) => {
 		};
 	}
 
-	// const commentsWithAuthor = await getPostCommentsWithAuthor(postId);
-
 	return {
 		error: null,
 		res: {
 			...product,
-			// comments: commentsWithAuthor,
 		},
 	};
 };

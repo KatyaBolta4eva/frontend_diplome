@@ -4,11 +4,17 @@ import { useNavigate } from 'react-router-dom';
 import { useServerRequest } from '../../hooks';
 import { loadProductsAsync } from '../../actions';
 import { selectAllProducts } from '../../selectors';
-import { PrivateContent } from '../../components';
+import {
+	H2,
+	H3,
+	P,
+	Button,
+	Icon,
+	SpecialPanel,
+	PrivateContent,
+	Loader,
+} from '../../components';
 import { ROLE } from '../../constants';
-import { Icon } from '../../components';
-import { SpecialPanel } from '../product/components/special-panel/special-panel';
-import { H2, Button } from '../../components';
 import styled from 'styled-components';
 
 const AdminPanelContainer = ({ className }) => {
@@ -16,10 +22,15 @@ const AdminPanelContainer = ({ className }) => {
 	const navigate = useNavigate();
 	const requestServer = useServerRequest();
 	const [shouldUpdateProductsList, setShouldUpdateProductsList] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
+
 	const products = useSelector(selectAllProducts);
 
 	useEffect(() => {
-		dispatch(loadProductsAsync(requestServer));
+		setIsLoading(true);
+		dispatch(loadProductsAsync(requestServer)).finally(() => {
+			setIsLoading(false);
+		});
 	}, [dispatch, requestServer, shouldUpdateProductsList]);
 
 	const onCreate = () => {
@@ -29,6 +40,16 @@ const AdminPanelContainer = ({ className }) => {
 	const onEdit = (id) => {
 		navigate(`/product/${id}/edit`);
 	};
+
+	if (isLoading) {
+		return (
+			<PrivateContent access={[ROLE.ADMIN]} serverError={null}>
+				<div className={className}>
+					<Loader />
+				</div>
+			</PrivateContent>
+		);
+	}
 
 	return (
 		<PrivateContent access={[ROLE.ADMIN]} serverError={null}>
@@ -42,7 +63,7 @@ const AdminPanelContainer = ({ className }) => {
 
 				<div className="products-list">
 					{products.length === 0 ? (
-						<p>Нет товаров</p>
+						<P>Нет товаров</P>
 					) : (
 						products.map((product) => (
 							<div key={product.id} className="product-item">
@@ -52,9 +73,11 @@ const AdminPanelContainer = ({ className }) => {
 									alt={product.name}
 								/>
 								<div className="product-details">
-									<h3>{product.name}</h3>
-									<p>{product.category}</p>
-									<p className="price">{product.price} ₽</p>
+									<H3>{product.name}</H3>
+									<P>{product.category}</P>
+									<P fontWeight="bold" color="#5D4037">
+										{product.price} ₽
+									</P>
 								</div>
 								<SpecialPanel
 									id={product.id}
@@ -124,9 +147,9 @@ export const AdminPanel = styled(AdminPanelContainer)`
 		font-size: 18px;
 	}
 
-	& .price {
-		font-weight: bold;
-		color: #27ae60;
-		margin: 4px 0;
+	& i {
+		&:hover {
+			color: #795548;
+		}
 	}
 `;

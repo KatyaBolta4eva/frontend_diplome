@@ -19,6 +19,7 @@ const RightAligned = styled.div`
 const UserName = styled.div`
 	font-size: 18px;
 	font-weight: bold;
+	color: #6D4C41;
 `;
 
 const ControlPanelContainer = ({ className }) => {
@@ -31,9 +32,11 @@ const ControlPanelContainer = ({ className }) => {
 	const onLogout = () => {
 		dispatch(logout(session));
 		sessionStorage.removeItem('userData');
+		navigate('/');
 	};
 
 	const isAdmin = checkAccess([ROLE.ADMIN], roleId);
+	const isBuyer = checkAccess([ROLE.BUYER], roleId); 
 
 	return (
 		<div className={className}>
@@ -45,26 +48,48 @@ const ControlPanelContainer = ({ className }) => {
 				) : (
 					<>
 						<UserName>{login}</UserName>
-
-						<Icon id="fa-sign-out" margin="0 0 0 10px" onClick={onLogout} />
+						<Icon id="fa-sign-out" margin="0 0 0 10px" color="#6D4C41" onClick={onLogout} />
 					</>
 				)}
 			</RightAligned>
 			<RightAligned>
+				{isBuyer && (
+					<>
+						<Link to="/cart">
+							<Icon
+								id="fa-shopping-cart"
+								size="30px"
+								color="#6D4C41"
+								margin="10px 10px 0 0"
+							/>
+						</Link>
+					</>
+				)}
 				<Icon
 					id="fa-arrow-left"
 					margin="10px 0 0 0"
 					size="25px"
-					color="#B87333"
+					color="#6D4C41"
 					onClick={() => navigate(-1)}
 				/>
+
 				{isAdmin && (
 					<>
 						<Link to="/product">
-							<Icon id="fa-paw" margin="10px 0 0 16px" size="25px" color="#B87333" />
+							<Icon
+								id="fa-paw"
+								margin="10px 0 0 16px"
+								size="25px"
+								color="#6D4C41"
+							/>
 						</Link>
 						<Link to="/admin-panel">
-							<Icon id="fa-list" margin="10px 0 0 16px" size="25px" color="#B87333"/>
+							<Icon
+								id="fa-list"
+								margin="10px 0 0 16px"
+								size="25px"
+								color="#6D4C41"
+							/>
 						</Link>
 					</>
 				)}

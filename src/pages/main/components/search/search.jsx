@@ -8,9 +8,8 @@ const SearchContainer = ({ className, searchPhrase, onChange }) => {
 				value={searchPhrase}
 				placeholder="Поиск по наименованию..."
 				onChange={onChange}
-				transparent
 			/>
-			<Icon inactive={true} id="fa-search" size="21px" />
+			<Icon inactive={true} color="#6D4C41" id="fa-search" size="21px" />
 		</div>
 	);
 };

@@ -81,7 +81,7 @@ export const ProductCard = styled(ProductCardContainer)`
 	}
 
 	& .price {
-		color: #27ae60;
+		color: #5D4037;
 		font-size: 20px;
 	}
 

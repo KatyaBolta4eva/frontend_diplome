@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import { Button } from '../button/button';
+import { H3 } from '../h3/h3';
 import {
 	selectModalIsOpen,
 	selectModalOnCancel,
@@ -22,7 +23,7 @@ const ModalContainer = ({ className }) => {
 		<div className={className}>
 			<div className="overlay"></div>
 			<div className="box">
-				<h3> {text}</h3>
+				<H3>{text}</H3>
 				<div className="buttons">
 					<Button width="120px" onClick={onConfirm}>
 						Да
@@ -42,7 +43,7 @@ export const Modal = styled(ModalContainer)`
 	right: 0;
 	bottom: 0;
 	left: 0;
-	z-index: 20;
+	z-index: 100;
 
 	& .overlay {
 		position: absolute;
@@ -62,7 +63,7 @@ export const Modal = styled(ModalContainer)`
 		background-color: #fff;
 		border: 1px solid #000;
 		border-radius: 4px;
-		z-index: 30;
+		z-index: 110;
 	}
 
 	& .buttons {

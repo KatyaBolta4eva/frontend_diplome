@@ -1,16 +1,15 @@
 import { useLayoutEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { Error, Header, Footer, Modal } from './components';
+import { Error, Header, Footer, Modal, Toast } from './components';
 import {
 	Authorization,
 	Product,
 	Registration,
-	// Users,
-	// MainCarousel,
 	AdminPanel,
-	// MainProducts,
 	Main,
+	Cart,
+	OrderConfirmationPage
 } from './pages';
 import { setUser } from './actions';
 import { ERROR } from './constants';
@@ -55,23 +54,21 @@ export const Zooshop = () => {
 			<Header />
 			<Page>
 				<Routes>
-					{/* <Route path="/" element={<MainProducts />} /> */}
 					<Route path="/" element={<Main />} />
 					<Route path="/login" element={<Authorization />} />
 					<Route path="/register" element={<Registration />} />
-					{/* <Route
-						path="/users"
-						element={<AdminPanel/>}
-					/> */}
+					<Route path="/cart" element={<Cart />} />
 					<Route path="/admin-panel" element={<AdminPanel />} />
 					<Route path="/product" element={<Product />} />
 					<Route path="/product/:id" element={<Product />} />
 					<Route path="/product/:id/edit" element={<Product />} />
+					<Route path="/order-confirmation" element={<OrderConfirmationPage/>}/>
 					<Route path="*" element={<Error error={ERROR.PAGE_NOT_EXIST} />} />
 				</Routes>
 			</Page>
 			<Footer />
 			<Modal />
+			<Toast/>
 		</AppLayout>
 	);
 };

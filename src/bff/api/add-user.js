@@ -10,6 +10,6 @@ export const addUser = (login, password) =>
 			login,
 			password,
 			registed_at: generateDate(),
-			role_id: 2,
+			role_id: 1,
 		}),
 	}).then((createdUser) => createdUser.json());

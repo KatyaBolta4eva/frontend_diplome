@@ -1,5 +1,3 @@
-// import { generateDate } from '../utils';
-
 export const addProduct = ({
 	imageUrl,
 	name,

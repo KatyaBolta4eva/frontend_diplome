@@ -1,6 +1,7 @@
 import { useMemo, useEffect, useState } from 'react';
 import { useServerRequest } from '../../hooks';
 import { Pagination, ProductCard, Search, CategoryFilter, Carousel } from './components';
+import { Loader } from '../../components';
 import { debounce, getLastPageFromLink } from './utils';
 import { PAGINATION_LIMIT } from '../../constants';
 import styled from 'styled-components';
@@ -11,13 +12,15 @@ const MainContainer = ({ className }) => {
 	const [lastPage, setLastPage] = useState(1);
 	const [searchPhrase, setSearchPhrase] = useState('');
 	const [shouldSearch, setShouldSearch] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
 
-	const [selectedCategory, setSelectedCategory] = useState('all'); //todo
-	const [selectedDietType, setSelectedDietType] = useState('all'); //todo
+	const [selectedCategory, setSelectedCategory] = useState('all');
+	const [selectedDietType, setSelectedDietType] = useState('all');
 
 	const requestServer = useServerRequest();
 
 	useEffect(() => {
+		setIsLoading(true);
 		requestServer(
 			'fetchSelectedProducts',
 			searchPhrase,
@@ -25,10 +28,14 @@ const MainContainer = ({ className }) => {
 			PAGINATION_LIMIT,
 			selectedCategory,
 			selectedDietType,
-		).then(({ res: { products, links } }) => {
-			setProducts(products);
-			setLastPage(getLastPageFromLink(links));
-		});
+		)
+			.then(({ res: { products, links } }) => {
+				setProducts(products);
+				setLastPage(getLastPageFromLink(links));
+			})
+			.finally(() => {
+				setIsLoading(false);
+			});
 	}, [requestServer, page, shouldSearch, selectedCategory, selectedDietType]);
 
 	const startDelayedSearch = useMemo(() => debounce(setShouldSearch, 2000), []);
@@ -39,22 +46,12 @@ const MainContainer = ({ className }) => {
 	};
 
 	const handleCategoryChange = (category) => {
-		//todo
 		setSelectedCategory(category);
-		setPage(1); // Сбрасываем на первую страницу при смене категории
+		setPage(1);
 	};
 
 	const handleDietTypeChange = (dietType) => {
-		//todo
 		setSelectedDietType(dietType);
-		setPage(1); // Сбрасываем на первую страницу при смене типа диеты
-	};
-
-	const resetFilters = () => {
-		//todo
-		setSelectedCategory('all');
-		setSelectedDietType('all');
-		setSearchPhrase('');
 		setPage(1);
 	};
 
@@ -72,10 +69,13 @@ const MainContainer = ({ className }) => {
 					selectedDietType={selectedDietType}
 					onCategoryChange={handleCategoryChange}
 					onDietTypeChange={handleDietTypeChange}
-					onReset={resetFilters}
 				/>
 
-				{products.length > 0 ? (
+				{isLoading ? (
+					<div className="loader-container">
+						<Loader />
+					</div>
+				) : products.length > 0 ? (
 					<div className="products-list">
 						{products.map(
 							({

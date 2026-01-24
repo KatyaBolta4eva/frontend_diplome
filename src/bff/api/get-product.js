@@ -9,13 +9,9 @@ export const getProduct = async (productId) =>
 			const error =
 				res.status === 404
 					? 'Такая страница не существует'
-					: 'Что-то пошло не так. Попробуйте ещё рвз';
+					: 'Что-то пошло не так. Попробуйте ещё раз';
 
 			return Promise.reject(error);
 		})
 		.then((loadedProduct) => loadedProduct.json())
 		.then((loadedProduct) => loadedProduct && transformProduct(loadedProduct));
-
-
-
-

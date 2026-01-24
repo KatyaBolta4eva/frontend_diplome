@@ -3,17 +3,19 @@ import { thunk } from 'redux-thunk';
 import {
 	appReducer,
 	userReducer,
-	usersReducer,
 	productReducer,
 	productsReducer,
+	cartReducer,
+	toastReducer,
 } from './reducers';
 
 const reducer = combineReducers({
 	app: appReducer,
 	user: userReducer,
-	users: usersReducer,
 	product: productReducer,
 	products: productsReducer,
+	cart: cartReducer,
+	toast: toastReducer,
 });
 
 const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;

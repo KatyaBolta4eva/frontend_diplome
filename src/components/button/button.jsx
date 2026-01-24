@@ -16,9 +16,11 @@ export const Button = styled(ButtonContainer)`
 	width: ${({ width = '100%' }) => width};
 	height: 35px;
 	padding: 0 24px;
-	border: 1px solid #a9a9a9;
-	background-color: ${({ disabled, backgroundcolor = '#eee' }) =>
-		disabled ? 'pink' : backgroundcolor};
+	border: ${({ border = '1px solid #DED8C5' }) => border};
+	// border: 1px solid #DED8C5;
+	font-weight: ${({ fontWeight }) => fontWeight || 'normal'};
+	background-color: ${({ disabled, backgroundcolor = '#F8F8F2' }) =>
+		disabled ? '#EFEBE9' : backgroundcolor};
 	color: ${({ color = '#000000' }) => color};
 	border-radius: 20px;
 

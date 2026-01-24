@@ -3,9 +3,14 @@ export * from './footer/footer';
 export * from './icon/icon';
 export * from './input/input';
 export * from './button/button';
+export * from './filter-button/filter-button';
 export * from './h2/h2';
+export * from './h3/h3';
+export * from './p/p';
 export * from './auth-form-error/auth-form-error';
 export * from './private-content/private-content';
 export * from './modal/modal';
 export * from './error/error';
-
+export * from './toast/toast';
+export * from './special-panel/special-panel';
+export * from './loader/loader';

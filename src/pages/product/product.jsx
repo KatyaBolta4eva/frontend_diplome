@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useMatch, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Comments, ProductContent, ProductForm } from './components';
-import { Error, PrivateContent } from '../../components';
+import { ProductContent, ProductForm } from './components';
+import { Error, PrivateContent, Loader } from '../../components';
 import { useServerRequest } from '../../hooks';
 import { RESET_PRODUCT_DATA, loadProductAsync } from '../../actions';
 import { selectProduct } from '../../selectors';
@@ -12,6 +12,7 @@ import styled from 'styled-components';
 const ProductContainer = ({ className }) => {
 	const [error, setError] = useState(null);
 	const [isLoading, setIsLoading] = useState(true);
+
 	const dispatch = useDispatch();
 	const params = useParams();
 	const isCreating = !!useMatch('/product');
@@ -25,20 +26,19 @@ const ProductContainer = ({ className }) => {
 
 	useEffect(() => {
 		if (isCreating) {
-
 			setIsLoading(false);
 			return;
 		}
 
-		dispatch(loadProductAsync(requestServer, params.id)).then((productData) => {
-			setError(productData.error);
-			setIsLoading(false);
-		});
+		dispatch(loadProductAsync(requestServer, params.id))
+			.then((productData) => setError(productData.error))
+			.finally(() => {
+				setIsLoading(false);
+			});
 	}, [dispatch, requestServer, params.id, isCreating]);
 
-
 	if (isLoading) {
-		return null;
+		return <Loader />;
 	}
 
 	const SpecificProductPage =
@@ -51,7 +51,6 @@ const ProductContainer = ({ className }) => {
 		) : (
 			<div className={className}>
 				<ProductContent product={product} />
-				{/* <Comments comments={post.comments} postId={post.id} /> */}
 			</div>
 		);
 

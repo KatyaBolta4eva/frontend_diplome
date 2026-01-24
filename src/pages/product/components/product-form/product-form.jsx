@@ -2,8 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useServerRequest } from '../../../../hooks';
-import { Icon, Input } from '../../../../components';
-import { SpecialPanel } from '../special-panel/special-panel';
+import { Icon, Input, SpecialPanel } from '../../../../components';
 import { saveProductAsync, loadProductAsync } from '../../../../actions';
 import styled from 'styled-components';
 
@@ -21,7 +20,6 @@ const ProductFormContainer = ({
 		description,
 	},
 }) => {
-	
 	const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
 	const [nameValue, setNameValue] = useState(name);
 	const [categoryValue, setCategoryValue] = useState(category);
@@ -88,7 +86,7 @@ const ProductFormContainer = ({
 						<Icon
 							id="fa-floppy-o"
 							size="30px"
-							color = "#2c3e50"
+							color="#2c3e50"
 							margin="0 10px 0px 0 "
 							onClick={onSave}
 						/>
@@ -166,6 +164,7 @@ export const ProductForm = styled(ProductFormContainer)`
 		outline: none;
 		box-sizing: border-box;
 		border-radius: 20px;
+		background-color: rgba(255, 255, 255, 0.3);
 	}
 
 	& .post-text:focus {
@@ -187,5 +186,11 @@ export const ProductForm = styled(ProductFormContainer)`
 	& input:focus {
 		box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 		transform: translateY(-1px);
+	}
+
+	& i {
+		&:hover {
+			color: #795548;
+		}
 	}
 `;
