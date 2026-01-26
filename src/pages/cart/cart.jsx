@@ -35,6 +35,8 @@ const CartContainer = ({ className }) => {
 				.finally(() => {
 					setIsLoading(false);
 				});
+		} else {
+			navigate('/register')
 		}
 	}, [dispatch, requestServer, userId]);
 

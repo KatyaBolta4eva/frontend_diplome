@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useServerRequest } from '../../../../hooks';
-import { selectUserId } from '../../../../selectors';
+import { selectUserId, selectUserRole } from '../../../../selectors';
 import { addToCartAsync, showToast } from '../../../../actions';
 import { H2, Button } from '../../../../components';
 import { ROLE } from '../../../../constants';
@@ -20,6 +20,7 @@ const ProductContentContainer = ({
 		description,
 	},
 }) => {
+	const userRole = useSelector(selectUserRole);
 	const userId = useSelector(selectUserId);
 	const requestServer = useServerRequest();
 	const dispatch = useDispatch();
@@ -52,9 +53,16 @@ const ProductContentContainer = ({
 				</div>
 				<div className="product-text">{description}</div>
 
-				<Button width="300px" fontWeight="bold" onClick={handleAddToCart}>
-					Добавить в корзину
-				</Button>
+				{userRole === isBuyer && (
+					<Button
+						width="280px"
+						fontWeight="bold"
+						backgroundcolor="#FFE5E5"
+						onClick={handleAddToCart}
+					>
+						Добавить в корзину
+					</Button>
+				)}
 
 				<div className="product-badge"> Вес: {weightKg} кг</div>
 				<div className="product-price product-badge">{price} ₽</div>
@@ -97,7 +105,7 @@ export const ProductContent = styled(ProductContentContainer)`
 		color: #2c3e50;
 		padding: 8px 15px;
 		border-radius: 20px;
-		font-size: 16px;
+		font-size: 14px;
 		font-weight: bold;
 		border: 1px solid #a9a9a9;
 	}

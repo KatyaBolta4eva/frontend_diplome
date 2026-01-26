@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useState } from 'react';
 import { useServerRequest } from '../../hooks';
-import { Pagination, ProductCard, Search, CategoryFilter, Carousel } from './components';
+import { Pagination, ProductCard, Search, Carousel, FiltersAndSort } from './components';
 import { Loader } from '../../components';
 import { debounce, getLastPageFromLink } from './utils';
 import { PAGINATION_LIMIT } from '../../constants';
@@ -16,6 +16,7 @@ const MainContainer = ({ className }) => {
 
 	const [selectedCategory, setSelectedCategory] = useState('all');
 	const [selectedDietType, setSelectedDietType] = useState('all');
+	const [selectedSort, setSelectedSort] = useState('default');
 
 	const requestServer = useServerRequest();
 
@@ -28,15 +29,39 @@ const MainContainer = ({ className }) => {
 			PAGINATION_LIMIT,
 			selectedCategory,
 			selectedDietType,
+			selectedSort,
 		)
 			.then(({ res: { products, links } }) => {
+				let sortedProducts = [...products];
+				switch (selectedSort) {
+					case 'price-low-high':
+						sortedProducts.sort(
+							(a, b) => parseFloat(a.price) - parseFloat(b.price),
+						);
+						break;
+					case 'price-high-low':
+						sortedProducts.sort(
+							(a, b) => parseFloat(b.price) - parseFloat(a.price),
+						);
+						break;
+					default:
+						break;
+				}
+
 				setProducts(products);
 				setLastPage(getLastPageFromLink(links));
 			})
 			.finally(() => {
 				setIsLoading(false);
 			});
-	}, [requestServer, page, shouldSearch, selectedCategory, selectedDietType]);
+	}, [
+		requestServer,
+		page,
+		shouldSearch,
+		selectedCategory,
+		selectedDietType,
+		selectedSort,
+	]);
 
 	const startDelayedSearch = useMemo(() => debounce(setShouldSearch, 2000), []);
 
@@ -55,6 +80,11 @@ const MainContainer = ({ className }) => {
 		setPage(1);
 	};
 
+	const handleSortChange = (sortValue) => {
+		setSelectedSort(sortValue);
+		setPage(1);
+	};
+
 	return (
 		<div className={className}>
 			<div className="hero-section">
@@ -64,11 +94,13 @@ const MainContainer = ({ className }) => {
 				<Carousel />
 			</div>
 			<div>
-				<CategoryFilter
+				<FiltersAndSort
 					selectedCategory={selectedCategory}
 					selectedDietType={selectedDietType}
 					onCategoryChange={handleCategoryChange}
 					onDietTypeChange={handleDietTypeChange}
+					selectedSort={selectedSort}
+					onSortChange={handleSortChange}
 				/>
 
 				{isLoading ? (
@@ -101,7 +133,7 @@ const MainContainer = ({ className }) => {
 						)}
 					</div>
 				) : (
-					<div className="no-products-found">Статьи не найдены</div>
+					<div className="no-products-found">Товары не найдены</div>
 				)}
 			</div>
 			{lastPage > 1 && products.length > 0 && (

@@ -55,7 +55,7 @@ const AdminPanelContainer = ({ className }) => {
 		<PrivateContent access={[ROLE.ADMIN]} serverError={null}>
 			<div className={className}>
 				<div className="header">
-					<H2>Админ-панель</H2>
+					<H2 color="#5D4037">Админ-панель</H2>
 					<Button width="300px" onClick={onCreate}>
 						+ Создать новый товар
 					</Button>

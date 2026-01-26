@@ -17,7 +17,6 @@ export const Button = styled(ButtonContainer)`
 	height: 35px;
 	padding: 0 24px;
 	border: ${({ border = '1px solid #DED8C5' }) => border};
-	// border: 1px solid #DED8C5;
 	font-weight: ${({ fontWeight }) => fontWeight || 'normal'};
 	background-color: ${({ disabled, backgroundcolor = '#F8F8F2' }) =>
 		disabled ? '#EFEBE9' : backgroundcolor};

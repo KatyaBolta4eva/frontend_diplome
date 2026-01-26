@@ -6,6 +6,7 @@ export const getSelectedProducts = (
 	limit,
 	category = 'all',
 	dietType = 'all',
+	sort ='default'
 ) => {
 	let url = `http://localhost:3000/products?_page=${page}&_limit=${limit}`;
 
@@ -20,6 +21,13 @@ export const getSelectedProducts = (
 	if (dietType !== 'all') {
 		url += `&diet_type=${dietType}`;
 	}
+
+	if (sort === 'price-low-high') {
+		url += '&_sort=price&_order=asc';
+	} else if (sort === 'price-high-low') {
+		url += '&_sort=price&_order=desc';
+	}
+
 	return fetch(url)
 		.then((loadedProducts) =>
 			Promise.all([loadedProducts.json(), loadedProducts.headers.get('Link')]),

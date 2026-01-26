@@ -6,6 +6,7 @@ export const fetchSelectedProducts = async (
 	limit,
 	category = 'all',
 	dietType = 'all',
+	sort = 'default',
 ) => {
 	const { products, links } = await getSelectedProducts(
 		searchPhrase,
@@ -13,6 +14,7 @@ export const fetchSelectedProducts = async (
 		limit,
 		category,
 		dietType,
+		sort,
 	);
 
 	return {

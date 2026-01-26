@@ -464,78 +464,55 @@
       "id": 7
     },
     {
-      "user_id": "U47SaOj",
-      "product_id": "001",
-      "name": "Gastrointestinal (Гастроинтестинал) для кошек",
-      "price": "3500",
-      "image_url": "https://imgfy.ru/ib/E96rY4jCPK10yih_1766863756.jpeg",
-      "quantity": 1,
-      "added_at": "2026-01-22T15:55:13.735Z",
-      "id": 8
-    },
-    {
       "user_id": "OA1KHJY",
-      "product_id": "005",
-      "name": "Hypoallergenic (Гипоаллердженик) для кошек",
-      "price": "4200",
-      "image_url": "https://imgfy.ru/ib/rk5RJc65fvonVxV_1766921945.jpeg",
-      "quantity": 6,
+      "product_id": "003",
+      "name": "Neutered Satiety Balance (Ньютрид Сэтайети Бэлэнс) для кошек",
+      "price": "2300",
+      "image_url": "https://imgfy.ru/ib/yPECvV361jJgnSw_1766921331.jpeg",
+      "quantity": 1,
       "id": 9
     },
     {
-      "user_id": "OA1KHJY",
-      "product_id": "001",
-      "name": "Gastrointestinal (Гастроинтестинал) для кошек",
-      "price": "3500",
-      "image_url": "https://imgfy.ru/ib/E96rY4jCPK10yih_1766863756.jpeg",
-      "quantity": 8,
+      "user_id": "U47SaOj",
+      "product_id": "006",
+      "name": "Renal (Ренал) для кошек",
+      "price": "3600",
+      "image_url": "https://imgfy.ru/ib/p1g8ArGk6huOOLL_1766922168.jpeg",
+      "quantity": 1,
       "id": 10
+    },
+    {
+      "user_id": "U47SaOj",
+      "product_id": "007",
+      "name": "Skin & Coat (Скин энд Коат) для кошек",
+      "price": "2300",
+      "image_url": "https://imgfy.ru/ib/ddyAJVwen6c27PX_1766922477.jpeg",
+      "quantity": 1,
+      "id": 11
     }
   ],
   "sessions": [
     {
-      "hash": "0.42260018623422279659962441655807197093963623046875",
+      "hash": "0.81638562535812686515868108472204767167568206787109",
       "user": {
-        "id": "001",
-        "login": "pik",
+        "id": "OA1KHJY",
+        "login": "piktuk",
         "password": "busyasya",
-        "registeredAt": "2024-03-01",
-        "roleId": 0
+        "registeredAt": "2033-05-28 00:14",
+        "roleId": 1
       },
-      "id": 17
+      "id": 1
     },
     {
-      "hash": "0.02560327777122783921015525265829637646675109863281",
+      "hash": "0.49601825205752858582997077974141575396060943603516",
       "user": {
+        "id": "U47SaOj",
         "login": "pitu4ka",
         "password": "busyasya",
-        "registed_at": "2033-05-20 01:16",
-        "role_id": 2,
-        "id": "U47SaOj"
+        "registeredAt": "2033-05-20 01:16",
+        "roleId": 1
       },
-      "id": 18
-    },
-    {
-      "hash": "0.17363762993894849007148195596528239548206329345703",
-      "user": {
-        "id": "001",
-        "login": "pik",
-        "password": "busyasya",
-        "registeredAt": "2024-03-01",
-        "roleId": 0
-      },
-      "id": 19
-    },
-    {
-      "hash": "0.11908899041180009970020137188839726150035858154297",
-      "user": {
-        "id": "001",
-        "login": "pik",
-        "password": "busyasya",
-        "registeredAt": "2024-03-01",
-        "roleId": 0
-      },
-      "id": 20
+      "id": 3
     }
   ]
 }
